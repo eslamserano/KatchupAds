@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- ledger page with a rising bar chart; drawn inside the 66dp adaptive-icon safe zone -->
+  <rect x="30" y="26" width="48" height="56" rx="6" fill="#FFFFFF"/>
+  <rect x="30" y="26" width="48" height="10" rx="6" fill="#E3AC55"/>
+  <rect x="30" y="31" width="48" height="5" fill="#E3AC55"/>
+  <rect x="38" y="60" width="7" height="14" rx="1.5" fill="#0E6B5C"/>
+  <rect x="50.5" y="52" width="7" height="22" rx="1.5" fill="#0E6B5C"/>
+  <rect x="63" y="44" width="7" height="30" rx="1.5" fill="#0E6B5C"/>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "name": "katchup-ads",
+  "version": "1.0.0",
+  "description": "دفتر إعلانات كاتشب — تطبيق أندرويد (Capacitor + Firebase)",
+  "scripts": {
+    "build": "node scripts/copy-vendor.js",
+    "sync": "npm run build && npx cap sync android",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug",
+    "serve": "npm run build && npx http-server www -p 8080 -c-1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eslamserano/katchupads.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/eslamserano/katchupads/issues"
+  },
+  "homepage": "https://github.com/eslamserano/katchupads#readme",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/share": "^7.0.4",
+    "firebase": "^11.10.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  },
+  "private": true
+}

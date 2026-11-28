@@ -1,0 +1,6 @@
+{
+  "appId": "com.katchup.adsledger",
+  "appName": "دفتر إعلانات كاتشب",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
