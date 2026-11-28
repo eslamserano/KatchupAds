@@ -724,9 +724,9 @@ KA.onAuth(u=>{const st=$("status");unsubs.forEach(f=>f());unsubs=[];
   if(!u){db=null;ads=[];deposits=[];debts=[];return}
   $("whoami").textContent="داخل بـ "+(u.email||"");
   db=KA.db(u.uid);st.textContent="بيحمّل البيانات…";st.classList.remove("warn");render();
-  const timer=setTimeout(()=>{st.textContent="أوفلاين · هيتزامن لما النت يرجع";st.classList.add("warn")},10000);
+  const timer=setTimeout(()=>{st.textContent=navigator.onLine?"مش قادر يوصل للسيرفر · بيحاول تاني":"أوفلاين · هيتزامن لما النت يرجع";st.classList.add("warn")},10000);
   unsubs.push(db.collection("ads").onSnapshot(s=>{ads=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache){clearTimeout(timer);st.classList.remove("warn");st.textContent="متزامن · "+ads.length+" إعلان"}render()},
-    e=>{clearTimeout(timer);st.textContent="حصلت مشكلة في تحميل البيانات";st.classList.add("warn")}));
+    e=>{clearTimeout(timer);st.textContent="مشكلة في المزامنة: "+((e&&e.code)||e);st.classList.add("warn")}));
   unsubs.push(db.collection("metaDebts").onSnapshot(s=>{debts=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));
   unsubs.push(db.collection("deposits").onSnapshot(s=>{deposits=s.docs.map(d=>({id:d.id,...d.data()}));render();updateCalc()},()=>{}));
   unsubs.push(db.doc("config/fees").onSnapshot(s=>{const d=s.exists&&s.data();if(d&&(d.client||d.meta||d.fawry)){fees={client:{...DEFAULT_FEES.client,...(d.client||{})},fawry:{...DEFAULT_FEES.fawry,...(d.fawry||{})},meta:{...DEFAULT_FEES.meta,...(d.meta||{})}};renderFees();updateCalc()}},()=>{}));

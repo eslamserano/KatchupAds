@@ -10,6 +10,9 @@
     firebase.initializeApp(cfg);
     auth = firebase.auth();
     fs = firebase.firestore();
+    // Android WebView often can't keep Firestore's default streaming connection open
+    // (stays "offline" forever); long polling works everywhere.
+    fs.settings({ experimentalForceLongPolling: true, experimentalAutoDetectLongPolling: false, merge: true });
     // Offline cache: the app keeps working without internet and syncs later.
     fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
   }
