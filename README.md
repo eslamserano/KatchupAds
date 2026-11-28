@@ -20,6 +20,7 @@
 - **Actions → آخر run → Artifacts → `katchup-ads-apk`** نزّله وفك الضغط وسطّب `katchup-ads.apk` على الموبايل
   (هتحتاج توافق على "تثبيت من مصادر غير معروفة").
 - أو أسهل: آخر نسخة دايماً على الرابط ده، افتحه من الموبايل:
+  **https://github.com/eslamserano/KatchupAds/releases/latest/download/katchup-ads.apk**
 
 ### 3. أول تشغيل ونقل البيانات القديمة
 1. افتح التطبيق ← **حساب جديد** بإيميلك وباسورد.
